@@ -26,7 +26,7 @@ n-items-md-stretch    text-center">
     		<h3>
             	<%= tagline %>
             	<%
-            		response.setIntHeader("Refresh", 5);
+            		response.setIntHeader("Refresh", 1);
             		Date day = new java.util.Date();
             	    String am_pm;
             	    int hour=day.getHours();

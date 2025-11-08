@@ -2,7 +2,6 @@
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="dto.Book" %>
 <%@ page import="dao.BookRepository" %>
-<jsp:useBean id="bookDAO" class="dao.BookRepository" scope="session" />
 <html>
 <head>
 <link href="./resources/css/bootstrap.min.css" rel="stylesheet">
@@ -21,9 +20,8 @@
     </div>
     <%
     	BookRepository dao = BookRepository.getInstance();
-        ArrayList<Book> listOfBooks = bookDAO.getAllBooks();
+        ArrayList<Book> listOfBooks = dao.getAllBooks();
     %>
-    
     <div class="row align-items-md-stretch text-center">
         <%
             for (int i=0; i < listOfBooks.size(); i++) {
@@ -34,19 +32,18 @@
             	<img src="./resources/images/<%= book.getFilename() %>" style=
             	"width : 250; height :350" />
                 <h5><b><%=book.getName() %></b></h5>
-                <p>
-                    <%=book.getAuthor() %> | <%=book.getPublisher() %> | <%=book.getUnitPrice() %>원
-                    <br><%=book.getDescription() %>...
-                </p>
-                <p><%=book.getUnitPrice() %>원</p>
-                <p><a href="./book.jsp?id=<%=book.getBookId()%>" class="btn btn-seconday" role="button"> 상세 정보 &raquo;></a>
+                <%=book.getAuthor() %>
+                <br><%=book.getPublisher() %> | <%=book.getUnitPrice() %>원
+                <p> <%=book.getDescription() %>
+               	<p><%=book.getUnitPrice() %>원</p>
+                <p><a href="./book.jsp?id=<%=book.getBookId()%>"
+                class="btn btn-seconday" role="button"> 상세 정보 &raquo;</a>
             </div>
         </div>
         <%
-            } // for end
+        	}
         %>
     </div>
-    
     <%@ include file="footer.jsp" %>
 </div>
 </body>
